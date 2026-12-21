@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.training.title">Formazione — CASPA</title>
+  <meta name="description" data-i18n-attr="content:meta.training.desc" content="Percorsi di formazione in sicurezza informatica: fondamenta, sicurezza offensiva autorizzata, difesa e consapevolezza.">
+  <meta name="theme-color" content="#060a0f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="training">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <p class="utility-tag" data-i18n="utility.tag">Sicurezza informatica · Ricerca · Operazioni</p>
+      <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+          <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">CASPA</span>
+          <span class="brand-sub">Cyber Security</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Apri il menu" data-i18n-attr="aria-label:nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="primaryNav" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects">Progetti</a>
+        <a href="training.html" aria-current="page" data-i18n="nav.training">Formazione</a>
+        <a href="operations.html" data-i18n="nav.operations">Attività operative</a>
+        <a href="university.html" data-i18n="nav.university">Università</a>
+        <a href="contact.html" data-i18n="nav.contact">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <span class="page-watermark" aria-hidden="true">02</span>
+      <div class="container">
+        <p class="kicker" data-i18n="training.kicker">02 — Didattica</p>
+        <h1 class="page-title" data-i18n="training.title">Formazione</h1>
+        <p class="page-lead" data-i18n="training.lead">Percorsi costruiti su misura, con laboratori pratici e materiali verificabili. Dalla consapevolezza di base alla sicurezza offensiva autorizzata.</p>
+      </div>
+    </section>
+
+    <!-- ============ CATALOGO ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="training.courses.kicker">01 — Catalogo</p>
+            <h2 class="section-title" data-i18n="training.courses.title">Percorsi</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="card-num">T-01</span>
+              <span class="badge" data-i18n="training.c1.level">Base</span>
+            </div>
+            <h3 class="card-title" data-i18n="training.c1.title">Fondamenti di sicurezza</h3>
+            <p class="card-text" data-i18n="training.c1.desc">Le basi per capire minacce, rischi e igiene digitale, con esempi concreti e verifiche pratiche.</p>
+            <ul class="check-list">
+              <li data-i18n="training.c1.b1">Modello CIA e rischio</li>
+              <li data-i18n="training.c1.b2">Superficie d'attacco</li>
+              <li data-i18n="training.c1.b3">Password e autenticazione a più fattori</li>
+              <li data-i18n="training.c1.b4">Backup e continuità</li>
+              <li data-i18n="training.c1.b5">Phishing e ingegneria sociale</li>
+            </ul>
+            <p class="card-meta" data-i18n="training.c1.meta">Formato · Lezioni + quiz</p>
+          </article>
+
+          <article class="card" data-reveal style="--d:.06s">
+            <div class="card-top">
+              <span class="card-num">T-02</span>
+              <span class="badge badge--progress" data-i18n="training.c2.level">Intermedio / Avanzato</span>
+            </div>
+            <h3 class="card-title" data-i18n="training.c2.title">Sicurezza offensiva autorizzata</h3>
+            <p class="card-text" data-i18n="training.c2.desc">Metodologia di penetration testing nel rispetto di autorizzazioni, perimetro e regole di ingaggio.</p>
+            <ul class="check-list">
+              <li data-i18n="training.c2.b1">Ricognizione e OSINT</li>
+              <li data-i18n="training.c2.b2">Enumerazione dei servizi</li>
+              <li data-i18n="training.c2.b3">Web e API</li>
+              <li data-i18n="training.c2.b4">Rete e Active Directory</li>
+              <li data-i18n="training.c2.b5">Report e remediation</li>
+            </ul>
+            <p class="card-meta" data-i18n="training.c2.meta">Formato · Laboratorio</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="card-num">T-03</span>
+              <span class="badge" data-i18n="training.c3.level">Intermedio</span>
+            </div>
+            <h3 class="card-title" data-i18n="training.c3.title">Difesa e monitoraggio</h3>
+            <p class="card-text" data-i18n="training.c3.desc">Hardening, logging e risposta agli incidenti: come costruire un ambiente resistente e osservabile.</p>
+            <ul class="check-list">
+              <li data-i18n="training.c3.b1">Baseline di configurazione</li>
+              <li data-i18n="training.c3.b2">Logging e telemetria</li>
+              <li data-i18n="training.c3.b3">Monitoraggio e SIEM</li>
+              <li data-i18n="training.c3.b4">Risposta all'incidente</li>
+              <li data-i18n="training.c3.b5">Lezioni apprese</li>
+            </ul>
+            <p class="card-meta" data-i18n="training.c3.meta">Formato · Laboratorio</p>
+          </article>
+
+          <article class="card" data-reveal style="--d:.06s">
+            <div class="card-top">
+              <span class="card-num">T-04</span>
+              <span class="badge" data-i18n="training.c4.level">Base</span>
+            </div>
+            <h3 class="card-title" data-i18n="training.c4.title">Consapevolezza e phishing</h3>
+            <p class="card-text" data-i18n="training.c4.desc">Per team e organizzazioni: riconoscere, segnalare e prevenire gli attacchi basati sull'ingegneria sociale.</p>
+            <ul class="check-list">
+              <li data-i18n="training.c4.b1">Come funziona l'ingegneria sociale</li>
+              <li data-i18n="training.c4.b2">Email, SMS e telefonate</li>
+              <li data-i18n="training.c4.b3">Procedure di segnalazione</li>
+              <li data-i18n="training.c4.b4">Simulazioni controllate</li>
+            </ul>
+            <p class="card-meta" data-i18n="training.c4.meta">Formato · Workshop</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METODO ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="training.method.kicker">02 — Metodo</p>
+            <h2 class="section-title" data-i18n="training.method.title">Come funziona un percorso</h2>
+          </div>
+        </div>
+
+        <div class="steps" data-reveal>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 data-i18n="training.m1.title">Analisi dei bisogni</h3>
+            <p data-i18n="training.m1.desc">Definiamo insieme obiettivi, livello di partenza e vincoli di tempo.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 data-i18n="training.m2.title">Programma e materiali</h3>
+            <p data-i18n="training.m2.desc">Contenuti calibrati sul pubblico, con esercizi e risorse riutilizzabili.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 data-i18n="training.m3.title">Laboratorio pratico</h3>
+            <p data-i18n="training.m3.desc">La parte pratica si svolge in ambienti isolati e controllati.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3 data-i18n="training.m4.title">Verifica e feedback</h3>
+            <p data-i18n="training.m4.desc">Test finale, debrief e indicazioni concrete per continuare a crescere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTINATARI ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="training.audience.kicker">03 — Destinatari</p>
+            <h2 class="section-title" data-i18n="training.audience.title">Per chi</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="card-top"><span class="card-num">A-01</span></div>
+            <h3 class="card-title" data-i18n="training.a1.title">Studenti e università</h3>
+            <p class="card-text" data-i18n="training.a1.desc">Percorsi introduttivi e laboratori per corsi universitari, in raccordo con la didattica.</p>
+          </article>
+          <article class="card" data-reveal style="--d:.06s">
+            <div class="card-top"><span class="card-num">A-02</span></div>
+            <h3 class="card-title" data-i18n="training.a2.title">Professionisti e team</h3>
+            <p class="card-text" data-i18n="training.a2.desc">Aggiornamento mirato su difesa, sicurezza offensiva autorizzata e risposta agli incidenti.</p>
+          </article>
+          <article class="card" data-reveal style="--d:.12s">
+            <div class="card-top"><span class="card-num">A-03</span></div>
+            <h3 class="card-title" data-i18n="training.a3.title">Organizzazioni</h3>
+            <p class="card-text" data-i18n="training.a3.desc">Sensibilizzazione del personale e percorsi su misura per ridurre il rischio umano.</p>
+          </article>
+        </div>
+
+        <div class="cta-band cta-band--spaced" data-reveal>
+          <div>
+            <h2 data-i18n="training.cta.title">Cerchi un percorso su misura?</h2>
+            <p data-i18n="training.cta.text">Descrivi il contesto, il livello del gruppo e l'obiettivo: riceverai una proposta su struttura, durata e modalità.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html"><span data-i18n="training.cta.btn">Richiedi informazioni</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+              <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">CASPA</span>
+              <span class="brand-sub">Cyber Security</span>
+            </span>
+          </a>
+          <p data-i18n="footer.about">CASPA — sicurezza informatica: progetti, formazione, attività operative e collaborazioni universitarie.</p>
+          <span class="footer-badge" data-i18n="footer.badge">Nessun cookie · nessun tracciamento</span>
+        </div>
+
+        <nav class="footer-col" aria-label="Navigazione del piè di pagina" data-i18n-attr="aria-label:footer.navLabel">
+          <p class="footer-heading" data-i18n="footer.nav">Naviga</p>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contatti</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.areas">Aree</p>
+          <ul>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.contacts">Contatti</p>
+          <address>
+            <a href="mailto:tonicapo@hotmail.com" data-email-link data-email>tonicapo@hotmail.com</a><br>
+            <span data-i18n="footer.remote">Disponibile da remoto</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 CASPA. Tutti i diritti riservati.</p>
+        <p data-i18n="footer.built">Sito statico · HTML · CSS · JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

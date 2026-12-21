@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.home.title">CASPA — Sicurezza informatica</title>
+  <meta name="description" data-i18n-attr="content:meta.home.desc" content="CASPA — sicurezza informatica: progetti, formazione, attività operative e collaborazioni universitarie.">
+  <meta name="theme-color" content="#060a0f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CASPA — Sicurezza informatica" data-i18n-attr="content:meta.home.title">
+  <meta property="og:description" content="Progetti, formazione, attività operative e collaborazioni universitarie." data-i18n-attr="content:meta.home.desc">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <p class="utility-tag" data-i18n="utility.tag">Sicurezza informatica · Ricerca · Operazioni</p>
+      <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+          <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">CASPA</span>
+          <span class="brand-sub">Cyber Security</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Apri il menu" data-i18n-attr="aria-label:nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="primaryNav" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects">Progetti</a>
+        <a href="training.html" data-i18n="nav.training">Formazione</a>
+        <a href="operations.html" data-i18n="nav.operations">Attività operative</a>
+        <a href="university.html" data-i18n="nav.university">Università</a>
+        <a href="contact.html" data-i18n="nav.contact">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker" data-reveal data-i18n="home.kicker">Sicurezza informatica · Ricerca · Operazioni</p>
+          <h1 class="hero-title" data-reveal style="--d:.05s">
+            <span data-i18n="home.title1">Sicurezza</span>
+            <span class="outline" data-i18n="home.title2">con rigore.</span>
+          </h1>
+          <p class="hero-lead" data-reveal style="--d:.1s" data-i18n="home.lead">Uno spazio dedicato a progetti, formazione e attività operative tra ricerca accademica e pratica professionale. Un metodo chiaro, verificabile, orientato alla difesa dei sistemi e delle persone.</p>
+          <div class="hero-actions" data-reveal style="--d:.15s">
+            <a class="btn btn-primary" href="projects.html"><span data-i18n="home.cta1">Esplora i progetti</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta2">Proponi una collaborazione</a>
+          </div>
+        </div>
+
+        <aside class="radar-panel" data-reveal style="--d:.18s" aria-label="Mappa delle attività" data-i18n-attr="aria-label:home.radar.aria">
+          <div class="panel-head">
+            <span data-i18n="home.radar.label">Mappa di attività</span>
+            <span class="status-dot" data-i18n="home.radar.status">Perimetro attivo</span>
+          </div>
+          <div class="radar" aria-hidden="true">
+            <span class="radar-ring r1"></span>
+            <span class="radar-ring r2"></span>
+            <span class="radar-ring r3"></span>
+            <span class="radar-sweep"></span>
+            <span class="radar-dot d1" style="top: 26%; left: 63%;"></span>
+            <span class="radar-dot d2" style="top: 58%; left: 30%;"></span>
+            <span class="radar-dot d3" style="top: 70%; left: 66%;"></span>
+            <span class="radar-center"></span>
+          </div>
+          <ul class="radar-legend">
+            <li><a href="projects.html"><span class="idx">01</span><span data-i18n="nav.projects">Progetti</span></a></li>
+            <li><a href="training.html"><span class="idx">02</span><span data-i18n="nav.training">Formazione</span></a></li>
+            <li><a href="operations.html"><span class="idx">03</span><span data-i18n="nav.operations">Attività operative</span></a></li>
+            <li><a href="university.html"><span class="idx">04</span><span data-i18n="nav.university">Università</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item" data-i18n="ticker.1">Sicurezza offensiva autorizzata</span>
+          <span class="ticker-item" data-i18n="ticker.2">Difesa e hardening</span>
+          <span class="ticker-item" data-i18n="ticker.3">Threat intelligence</span>
+          <span class="ticker-item" data-i18n="ticker.4">OSINT e ricognizione</span>
+          <span class="ticker-item" data-i18n="ticker.5">Formazione e divulgazione</span>
+          <span class="ticker-item" data-i18n="ticker.6">Ricerca universitaria</span>
+          <span class="ticker-item" data-i18n="ticker.7">Incident response</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item" data-i18n="ticker.1">Sicurezza offensiva autorizzata</span>
+          <span class="ticker-item" data-i18n="ticker.2">Difesa e hardening</span>
+          <span class="ticker-item" data-i18n="ticker.3">Threat intelligence</span>
+          <span class="ticker-item" data-i18n="ticker.4">OSINT e ricognizione</span>
+          <span class="ticker-item" data-i18n="ticker.5">Formazione e divulgazione</span>
+          <span class="ticker-item" data-i18n="ticker.6">Ricerca universitaria</span>
+          <span class="ticker-item" data-i18n="ticker.7">Incident response</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROFILO ============ -->
+    <section class="section" id="profilo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="home.profile.kicker">01 — Profilo</p>
+            <h2 class="section-title" data-i18n="home.profile.title">Profilo</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <button type="button" class="card slot-card" data-slot="s1" data-reveal>
+            <span class="card-top"><span class="card-num">S-01</span><span class="card-num slot-arrow" aria-hidden="true">→</span></span>
+            <span class="card-title" data-i18n="home.slots.s1.title">Percorso di studi</span>
+            <span class="slot-body"><span class="slot-placeholder" data-i18n="home.slots.empty">Contenuto da aggiungere</span></span>
+          </button>
+
+          <button type="button" class="card slot-card" data-slot="s2" data-reveal style="--d:.06s">
+            <span class="card-top"><span class="card-num">S-02</span><span class="card-num slot-arrow" aria-hidden="true">→</span></span>
+            <span class="card-title" data-i18n="home.slots.s2.title">Certificazioni</span>
+            <span class="slot-body"><span class="slot-placeholder" data-i18n="home.slots.empty">Contenuto da aggiungere</span></span>
+          </button>
+
+          <button type="button" class="card slot-card" data-slot="s3" data-reveal style="--d:.12s">
+            <span class="card-top"><span class="card-num">S-03</span><span class="card-num slot-arrow" aria-hidden="true">→</span></span>
+            <span class="card-title" data-i18n="home.slots.s3.title">Aree di specializzazione</span>
+            <span class="slot-body"><span class="slot-placeholder" data-i18n="home.slots.empty">Contenuto da aggiungere</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finestra di dettaglio: mostra lo stesso contenuto della scheda cliccata -->
+    <dialog class="slot-dialog" id="slotDialog" aria-labelledby="slotDialogTitle">
+      <div class="slot-dialog-inner">
+        <div class="slot-dialog-head">
+          <span class="card-num" id="slotDialogNum">S-01</span>
+          <button type="button" class="slot-close" aria-label="Chiudi" data-i18n-attr="aria-label:slots.close">×</button>
+        </div>
+        <h3 id="slotDialogTitle">Percorso di studi</h3>
+        <div class="slot-dialog-body" id="slotDialogBody"></div>
+      </div>
+    </dialog>
+
+    <!-- ============ AREE ============ -->
+    <section class="section section--alt" id="aree">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="home.areas.kicker">02 — Aree di attività</p>
+            <h2 class="section-title" data-i18n="home.areas.title">Quattro aree, un metodo</h2>
+            <p class="section-lead" data-i18n="home.areas.lead">Progetti, formazione, operazioni e accademia: percorsi distinti che condividono rigore metodologico e attenzione all'etica.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <a class="card area-card" href="projects.html" data-reveal>
+            <div class="card-top"><span class="card-num">01</span><span class="card-num">→</span></div>
+            <h3 class="card-title" data-i18n="nav.projects">Progetti</h3>
+            <p class="card-text" data-i18n="home.areas.a1">Ricerca applicata, strumenti e laboratori: una selezione di lavori con obiettivi, metodo e risultati.</p>
+            <div class="card-footer"><span data-i18n="home.areas.link">Esplora</span><span aria-hidden="true">→</span></div>
+          </a>
+          <a class="card area-card" href="training.html" data-reveal style="--d:.06s">
+            <div class="card-top"><span class="card-num">02</span><span class="card-num">→</span></div>
+            <h3 class="card-title" data-i18n="nav.training">Formazione</h3>
+            <p class="card-text" data-i18n="home.areas.a2">Percorsi e seminari per studenti, professionisti e organizzazioni, tra teoria e pratica.</p>
+            <div class="card-footer"><span data-i18n="home.areas.link">Esplora</span><span aria-hidden="true">→</span></div>
+          </a>
+          <a class="card area-card" href="operations.html" data-reveal style="--d:.12s">
+            <div class="card-top"><span class="card-num">03</span><span class="card-num">→</span></div>
+            <h3 class="card-title" data-i18n="nav.operations">Attività operative</h3>
+            <p class="card-text" data-i18n="home.areas.a3">Penetration testing, incident response e threat intelligence, solo su sistemi autorizzati.</p>
+            <div class="card-footer"><span data-i18n="home.areas.link">Esplora</span><span aria-hidden="true">→</span></div>
+          </a>
+          <a class="card area-card" href="university.html" data-reveal style="--d:.18s">
+            <div class="card-top"><span class="card-num">04</span><span class="card-num">→</span></div>
+            <h3 class="card-title" data-i18n="nav.university">Università</h3>
+            <p class="card-text" data-i18n="home.areas.a4">Didattica, tesi, ricerca condivisa e iniziative con atenei e comunità accademiche.</p>
+            <div class="card-footer"><span data-i18n="home.areas.link">Esplora</span><span aria-hidden="true">→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGETTI IN EVIDENZA ============ -->
+    <section class="section" id="evidenza">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="home.work.kicker">03 — In evidenza</p>
+            <h2 class="section-title" data-i18n="home.work.title">Progetti in evidenza</h2>
+          </div>
+          <a class="text-link" href="projects.html" data-i18n="home.work.link">Tutti i progetti</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="card-num">P-01</span>
+              <span class="badge badge--progress" data-i18n="projects.p1.status">In corso</span>
+            </div>
+            <h3 class="card-title" data-i18n="projects.p1.title">Hardening baseline</h3>
+            <p class="card-text" data-i18n="projects.p1.desc">Checklist e script di configurazione per ridurre la superficie d'attacco di sistemi Linux e servizi esposti.</p>
+            <ul class="tag-list">
+              <li class="tag">Linux</li><li class="tag">CIS</li><li class="tag">Automation</li>
+            </ul>
+            <p class="card-meta" data-i18n="projects.p1.cat">Difesa · 2026</p>
+          </article>
+
+          <article class="card" data-reveal style="--d:.06s">
+            <div class="card-top">
+              <span class="card-num">P-02</span>
+              <span class="badge badge--proto" data-i18n="projects.p2.status">Prototipo</span>
+            </div>
+            <h3 class="card-title" data-i18n="projects.p2.title">Threat radar</h3>
+            <p class="card-text" data-i18n="projects.p2.desc">Raccolta e classificazione di indicatori di compromissione da fonti pubbliche, con vista sintetica sulle minacce emergenti.</p>
+            <ul class="tag-list">
+              <li class="tag">OSINT</li><li class="tag">IOC</li><li class="tag">Python</li>
+            </ul>
+            <p class="card-meta" data-i18n="projects.p2.cat">Ricerca · 2026</p>
+          </article>
+
+          <article class="card" data-reveal style="--d:.12s">
+            <div class="card-top">
+              <span class="card-num">P-03</span>
+              <span class="badge badge--done" data-i18n="projects.p3.status">Completato</span>
+            </div>
+            <h3 class="card-title" data-i18n="projects.p3.title">Lab di penetration testing</h3>
+            <p class="card-text" data-i18n="projects.p3.desc">Ambiente isolato per esercitazioni di penetration testing, con scenari progressivi e regole di ingaggio didattiche.</p>
+            <ul class="tag-list">
+              <li class="tag">Lab</li><li class="tag">CTF</li><li class="tag">Training</li>
+            </ul>
+            <p class="card-meta" data-i18n="projects.p3.cat">Offensive · 2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERCORSI ============ -->
+    <section class="section section--alt" id="percorsi">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="home.paths.kicker">04 — Percorsi</p>
+            <h2 class="section-title" data-i18n="home.paths.title">Formazione e accademia</h2>
+          </div>
+        </div>
+
+        <div class="panel-split">
+          <article class="panel panel--gold" data-num="02" data-reveal>
+            <p class="panel-label" data-i18n="home.training.panel.label">Formazione</p>
+            <h3 data-i18n="home.training.panel.title">Imparare facendo</h3>
+            <p data-i18n="home.training.panel.text">Percorsi modulari con laboratori pratici: dalle basi della sicurezza fino alla sicurezza offensiva autorizzata, con materiali e verifiche.</p>
+            <ul class="panel-list">
+              <li data-i18n="home.training.panel.li1">Percorsi per studenti, team e organizzazioni</li>
+              <li data-i18n="home.training.panel.li2">Laboratori su ambienti isolati</li>
+              <li data-i18n="home.training.panel.li3">Materiali e report di fine percorso</li>
+            </ul>
+            <a class="text-link" href="training.html" data-i18n="home.training.panel.link">Scopri la formazione</a>
+          </article>
+
+          <article class="panel panel--blue" data-num="04" data-reveal style="--d:.08s">
+            <p class="panel-label" data-i18n="home.university.panel.label">Università</p>
+            <h3 data-i18n="home.university.panel.title">Ricerca e didattica</h3>
+            <p data-i18n="home.university.panel.text">La collaborazione con l'università è il luogo in cui ricerca e pratica si incontrano: seminari, tesi, progetti condivisi e iniziative per studenti.</p>
+            <ul class="panel-list">
+              <li data-i18n="home.university.panel.li1">Seminari e lezioni su temi di sicurezza</li>
+              <li data-i18n="home.university.panel.li2">Proposte di tesi e progetti applicativi</li>
+              <li data-i18n="home.university.panel.li3">Ricerca applicata e attività di community</li>
+            </ul>
+            <a class="text-link" href="university.html" data-i18n="home.university.panel.link">Collaborazioni universitarie</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="home.cta.kicker">05 — Contatti</p>
+            <h2 data-i18n="home.cta.title">Hai un progetto o un'idea da condividere?</h2>
+            <p data-i18n="home.cta.text">Che si tratti di un progetto, di un percorso di formazione, di un'attività operativa o di una collaborazione universitaria, il primo passo è una conversazione.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html"><span data-i18n="home.cta.btn">Contatta CASPA</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+              <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">CASPA</span>
+              <span class="brand-sub">Cyber Security</span>
+            </span>
+          </a>
+          <p data-i18n="footer.about">CASPA — sicurezza informatica: progetti, formazione, attività operative e collaborazioni universitarie.</p>
+          <span class="footer-badge" data-i18n="footer.badge">Nessun cookie · nessun tracciamento</span>
+        </div>
+
+        <nav class="footer-col" aria-label="Navigazione del piè di pagina" data-i18n-attr="aria-label:footer.navLabel">
+          <p class="footer-heading" data-i18n="footer.nav">Naviga</p>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contatti</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.areas">Aree</p>
+          <ul>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.contacts">Contatti</p>
+          <address>
+            <a href="mailto:tonicapo@hotmail.com" data-email-link data-email>tonicapo@hotmail.com</a><br>
+            <span data-i18n="footer.remote">Disponibile da remoto</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 CASPA. Tutti i diritti riservati.</p>
+        <p data-i18n="footer.built">Sito statico · HTML · CSS · JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

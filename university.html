@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.university.title">Università — CASPA</title>
+  <meta name="description" data-i18n-attr="content:meta.university.desc" content="Collaborazioni universitarie: seminari, tesi, ricerca applicata e iniziative per studenti nel campo della sicurezza informatica.">
+  <meta name="theme-color" content="#060a0f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="university">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <p class="utility-tag" data-i18n="utility.tag">Sicurezza informatica · Ricerca · Operazioni</p>
+      <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+          <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">CASPA</span>
+          <span class="brand-sub">Cyber Security</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Apri il menu" data-i18n-attr="aria-label:nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="primaryNav" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects">Progetti</a>
+        <a href="training.html" data-i18n="nav.training">Formazione</a>
+        <a href="operations.html" data-i18n="nav.operations">Attività operative</a>
+        <a href="university.html" aria-current="page" data-i18n="nav.university">Università</a>
+        <a href="contact.html" data-i18n="nav.contact">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <span class="page-watermark" aria-hidden="true">04</span>
+      <div class="container">
+        <p class="kicker" data-i18n="university.kicker">04 — Accademia</p>
+        <h1 class="page-title" data-i18n="university.title">Università</h1>
+        <p class="page-lead" data-i18n="university.lead">La collaborazione con il mondo accademico è il punto in cui ricerca e pratica si incontrano: didattica, tesi, progetti condivisi e iniziative per studenti.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROPOSTE ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="university.offer.kicker">01 — Proposte</p>
+            <h2 class="section-title" data-i18n="university.offer.title">Modi di collaborare</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card service-card" data-reveal>
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2Z"/><path d="M12 6v14"/></svg>
+            </span>
+            <h3 class="card-title" data-i18n="university.u1.title">Seminari e didattica</h3>
+            <p class="card-text" data-i18n="university.u1.desc">Lezioni e incontri su sicurezza informatica, metodologia offensiva autorizzata e difesa, integrabili nei corsi.</p>
+          </article>
+
+          <article class="card service-card" data-reveal style="--d:.06s">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+            </span>
+            <h3 class="card-title" data-i18n="university.u2.title">Tesi e progetti applicativi</h3>
+            <p class="card-text" data-i18n="university.u2.desc">Proposte di tesi e progetti pratici su temi di sicurezza applicata, con obiettivi e milestone condivise.</p>
+          </article>
+
+          <article class="card service-card" data-reveal>
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg>
+            </span>
+            <h3 class="card-title" data-i18n="university.u3.title">Ricerca applicata</h3>
+            <p class="card-text" data-i18n="university.u3.desc">Progetti congiunti su threat intelligence, hardening e misurazione dell'efficacia difensiva.</p>
+          </article>
+
+          <article class="card service-card" data-reveal style="--d:.06s">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4M5 5h11l-2 4 2 4H5"/></svg>
+            </span>
+            <h3 class="card-title" data-i18n="university.u4.title">CTF e community</h3>
+            <p class="card-text" data-i18n="university.u4.desc">Allenamenti, laboratori e team studenteschi per imparare attraverso la pratica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COLLABORAZIONI ============ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="university.collab.kicker">02 — Rete</p>
+            <h2 class="section-title" data-i18n="university.collab.title">Collaborazioni</h2>
+          </div>
+        </div>
+
+        <div class="collab-panel" data-reveal>
+          <div class="collab-head">
+            <h3 data-i18n="university.collab.panelTitle">Attività con atenei e gruppi di ricerca</h3>
+            <span class="badge badge--progress" data-i18n="university.collab.badge">Sezione da compilare</span>
+          </div>
+
+          <div class="collab-row">
+            <span data-i18n="university.collab.r1a">[Nome Ateneo]</span>
+            <span data-i18n="university.collab.r1b">[Seminario / lezione invitata]</span>
+            <span data-i18n="university.collab.r1c">[2026]</span>
+          </div>
+          <div class="collab-row">
+            <span data-i18n="university.collab.r2a">[Dipartimento]</span>
+            <span data-i18n="university.collab.r2b">[Tesi o progetto di ricerca]</span>
+            <span data-i18n="university.collab.r2c">[2025]</span>
+          </div>
+          <div class="collab-row">
+            <span data-i18n="university.collab.r3a">[Gruppo o iniziativa]</span>
+            <span data-i18n="university.collab.r3b">[CTF, laboratorio, workshop]</span>
+            <span data-i18n="university.collab.r3c">[Anno]</span>
+          </div>
+
+          <p class="collab-note" data-i18n="university.collab.note">Questa sezione è un segnaposto: sostituisci le righe con le collaborazioni reali (ateneo, attività, periodo).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STUDENTI E DOCENTI ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="university.audience.kicker">03 — Persone</p>
+            <h2 class="section-title" data-i18n="university.audience.title">Per studenti e docenti</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card audience-card" data-reveal>
+            <p class="panel-label" style="margin-bottom: 0;" data-i18n="university.aud1.label">Studenti</p>
+            <h3 class="card-title" data-i18n="university.aud1.title">Cerchi un relatore o un progetto?</h3>
+            <p class="card-text" data-i18n="university.aud1.text">Per tesi, progetti d'esame, percorsi di laboratorio o orientamento: scrivi a CASPA raccontando il tuo obiettivo e il tuo percorso.</p>
+            <a class="text-link" href="contact.html" data-i18n="university.aud1.link">Scrivi a CASPA</a>
+          </article>
+
+          <article class="card audience-card" data-reveal style="--d:.06s">
+            <p class="panel-label" style="margin-bottom: 0; color: var(--blue);" data-i18n="university.aud2.label">Docenti</p>
+            <h3 class="card-title" data-i18n="university.aud2.title">Proponi un seminario o una ricerca</h3>
+            <p class="card-text" data-i18n="university.aud2.text">Per integrare la sicurezza informatica nella didattica, organizzare seminari o avviare una collaborazione di ricerca applicata.</p>
+            <a class="text-link" href="contact.html" data-i18n="university.aud2.link">Proponi una collaborazione</a>
+          </article>
+        </div>
+
+        <div class="cta-band cta-band--spaced" data-reveal>
+          <div>
+            <h2 data-i18n="university.cta.title">Una collaborazione parte da una domanda</h2>
+            <p data-i18n="university.cta.text">Descrivi il corso, il gruppo di ricerca o l'iniziativa: troviamo insieme il formato più utile.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html"><span data-i18n="university.cta.btn">Contatta CASPA</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+              <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">CASPA</span>
+              <span class="brand-sub">Cyber Security</span>
+            </span>
+          </a>
+          <p data-i18n="footer.about">CASPA — sicurezza informatica: progetti, formazione, attività operative e collaborazioni universitarie.</p>
+          <span class="footer-badge" data-i18n="footer.badge">Nessun cookie · nessun tracciamento</span>
+        </div>
+
+        <nav class="footer-col" aria-label="Navigazione del piè di pagina" data-i18n-attr="aria-label:footer.navLabel">
+          <p class="footer-heading" data-i18n="footer.nav">Naviga</p>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contatti</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.areas">Aree</p>
+          <ul>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.contacts">Contatti</p>
+          <address>
+            <a href="mailto:tonicapo@hotmail.com" data-email-link data-email>tonicapo@hotmail.com</a><br>
+            <span data-i18n="footer.remote">Disponibile da remoto</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 CASPA. Tutti i diritti riservati.</p>
+        <p data-i18n="footer.built">Sito statico · HTML · CSS · JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
