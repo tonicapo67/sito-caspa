@@ -7,6 +7,5 @@ window.SITE_CONFIG = {
   email: "tonicapo@hotmail.com",
 
   // Profili professionali: sostituisci gli URL con i tuoi.
-  github: "https://github.com/tuonome",
-  linkedin: "https://www.linkedin.com/in/tuonome"
-};
+  github: "https://github.com/tonicapo67"
+  };
