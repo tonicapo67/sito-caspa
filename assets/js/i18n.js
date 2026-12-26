@@ -69,6 +69,7 @@ window.SITE_I18N = {
     "home.slots.s1.title": "Education",
     "home.slots.s2.title": "Certifications",
     "home.slots.s3.title": "Areas of specialization",
+    "home.slots.s3.body": "Defense and hardening<br>Authorized offensive security<br>OSINT and threat intelligence",
     "home.slots.s2.body": "Ethical hacker",
     "home.slots.s1.body": "PhD in Political Science",
     "home.slots.empty": "Content to be added",
