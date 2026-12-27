@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tonicapo67.github.io/sito-caspa/sitemap.xml

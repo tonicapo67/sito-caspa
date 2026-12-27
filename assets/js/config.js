@@ -6,6 +6,6 @@ window.SITE_CONFIG = {
   // Indirizzo email mostrato nel sito e usato da tutti i link "mailto:".
   email: "tonicapo@hotmail.com",
 
-  // Profili professionali: sostituisci gli URL con i tuoi.
+  // Profilo GitHub mostrato nella pagina Contatti.
   github: "https://github.com/tonicapo67"
-  };
+};

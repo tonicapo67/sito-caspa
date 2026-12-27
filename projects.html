@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://tonicapo67.github.io/sito-caspa/projects.html">
 </head>
 <body data-page="projects">
 
@@ -63,101 +64,19 @@
       <div class="container">
         <p class="kicker" data-i18n="projects.kicker">01 — Archivio</p>
         <h1 class="page-title" data-i18n="projects.title">Progetti</h1>
-        <p class="page-lead" data-i18n="projects.lead">Una selezione di lavori tra ricerca, strumenti e difesa. Ogni scheda descrive obiettivo, approccio e stato del progetto.</p>
+        <p class="page-lead" data-i18n="projects.lead">Una selezione di lavori tra ricerca, strumenti e difesa.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="filters" role="group" aria-label="Filtra per area" data-i18n-attr="aria-label:projects.filters.label" data-reveal>
-          <button type="button" class="filter" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Tutti</button>
-          <button type="button" class="filter" data-filter="difesa" aria-pressed="false" data-i18n="projects.filter.defense">Difesa</button>
-          <button type="button" class="filter" data-filter="offensiva" aria-pressed="false" data-i18n="projects.filter.offense">Offensive</button>
-          <button type="button" class="filter" data-filter="ricerca" aria-pressed="false" data-i18n="projects.filter.research">Ricerca</button>
-          <button type="button" class="filter" data-filter="tooling" aria-pressed="false" data-i18n="projects.filter.tooling">Tooling</button>
+        <div class="collab-panel" data-reveal>
+          <div class="collab-head">
+            <h3 data-i18n="projects.wip.title">Work in progress</h3>
+            <span class="badge badge--progress" data-i18n="projects.wip.badge">In aggiornamento</span>
+          </div>
+          <p class="collab-note" data-i18n="projects.wip.text">I progetti sono in fase di preparazione: le schede con obiettivo, approccio e stato saranno pubblicate in questa pagina.</p>
         </div>
-
-        <div class="grid-3">
-          <article class="card" data-category="difesa" data-reveal>
-            <div class="card-top">
-              <span class="card-num">P-01</span>
-              <span class="badge badge--progress" data-i18n="projects.p1.status">In corso</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p1.title">Hardening baseline</h2>
-            <p class="card-text" data-i18n="projects.p1.desc">Checklist e script di configurazione per ridurre la superficie d'attacco di sistemi Linux e servizi esposti.</p>
-            <ul class="tag-list">
-              <li class="tag">Linux</li><li class="tag">CIS</li><li class="tag">Automation</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p1.cat">Difesa · 2026</p>
-          </article>
-
-          <article class="card" data-category="ricerca" data-reveal style="--d:.05s">
-            <div class="card-top">
-              <span class="card-num">P-02</span>
-              <span class="badge badge--proto" data-i18n="projects.p2.status">Prototipo</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p2.title">Threat radar</h2>
-            <p class="card-text" data-i18n="projects.p2.desc">Raccolta e classificazione di indicatori di compromissione da fonti pubbliche, con vista sintetica sulle minacce emergenti.</p>
-            <ul class="tag-list">
-              <li class="tag">OSINT</li><li class="tag">IOC</li><li class="tag">Python</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p2.cat">Ricerca · 2026</p>
-          </article>
-
-          <article class="card" data-category="offensiva" data-reveal style="--d:.1s">
-            <div class="card-top">
-              <span class="card-num">P-03</span>
-              <span class="badge badge--done" data-i18n="projects.p3.status">Completato</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p3.title">Lab di penetration testing</h2>
-            <p class="card-text" data-i18n="projects.p3.desc">Ambiente isolato per esercitazioni di penetration testing, con scenari progressivi e regole di ingaggio didattiche.</p>
-            <ul class="tag-list">
-              <li class="tag">Lab</li><li class="tag">CTF</li><li class="tag">Training</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p3.cat">Offensive · 2025</p>
-          </article>
-
-          <article class="card" data-category="tooling" data-reveal>
-            <div class="card-top">
-              <span class="card-num">P-04</span>
-              <span class="badge badge--progress" data-i18n="projects.p4.status">In sviluppo</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p4.title">Log hunter</h2>
-            <p class="card-text" data-i18n="projects.p4.desc">Parser e correlazione di log per individuare attività sospette e ricostruire la cronologia di un incidente.</p>
-            <ul class="tag-list">
-              <li class="tag">SIEM</li><li class="tag">Python</li><li class="tag">Logs</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p4.cat">Tooling · 2026</p>
-          </article>
-
-          <article class="card" data-category="ricerca" data-reveal style="--d:.05s">
-            <div class="card-top">
-              <span class="card-num">P-05</span>
-              <span class="badge badge--done" data-i18n="projects.p5.status">Completato</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p5.title">OSINT desk</h2>
-            <p class="card-text" data-i18n="projects.p5.desc">Metodologia di ricognizione su fonti aperte per mappare l'esposizione di un'organizzazione senza toccarne i sistemi.</p>
-            <ul class="tag-list">
-              <li class="tag">OSINT</li><li class="tag">Footprint</li><li class="tag">Methodology</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p5.cat">Ricerca · 2025</p>
-          </article>
-
-          <article class="card" data-category="difesa" data-reveal style="--d:.1s">
-            <div class="card-top">
-              <span class="card-num">P-06</span>
-              <span class="badge badge--progress" data-i18n="projects.p6.status">In corso</span>
-            </div>
-            <h2 class="card-title" data-i18n="projects.p6.title">Phish gauge</h2>
-            <p class="card-text" data-i18n="projects.p6.desc">Materiale didattico per riconoscere e segnalare email fraudolente, pensato per sessioni di awareness in aula.</p>
-            <ul class="tag-list">
-              <li class="tag">Awareness</li><li class="tag">Email</li><li class="tag">Training</li>
-            </ul>
-            <p class="card-meta" data-i18n="projects.p6.cat">Difesa · 2026</p>
-          </article>
-        </div>
-
-        <p class="note" data-i18n="projects.note">Nota: questa prima versione usa schede di esempio. Sostituiscile con i tuoi progetti reali, mantenendo obiettivo, metodo, stato e risultati.</p>
 
         <div class="cta-band cta-band--spaced" data-reveal>
           <div>
