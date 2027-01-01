@@ -14,7 +14,7 @@ alla fine, nell'ordine in cui conviene fare le cose.
 con tema scuro di impostazione istituzionale. Non ha database né server: sono file
 statici, quindi si può pubblicare gratis e si aggiorna copiando i file.
 
-**Le sei pagine**
+**Le sette pagine**
 
 | Pagina | A cosa serve |
 | --- | --- |
@@ -23,6 +23,7 @@ statici, quindi si può pubblicare gratis e si aggiorna copiando i file.
 | `training.html` — Formazione | Percorsi, metodo, destinatari |
 | `operations.html` — Attività operative | Servizi, fasi di ingaggio, regole ed etica |
 | `university.html` — Università | Collaborazioni e proposte per studenti e docenti |
+| `notes.html` — Note | Appunti e approfondimenti: la prima nota «Come ho fatto CASPA» |
 | `contact.html` — Contatti | Email, canali, come scrivere, segnalazioni |
 
 **Com'è fatto dentro** (in ordine, dal generale al particolare)
@@ -80,7 +81,7 @@ qui sotto). Gli altri file si toccano solo per cambiare grafica o struttura.
 
    Si apre Firefox con la pagina **CASPA · Editor dei testi**.
 3. Scegli la scheda in alto (**Profilo, Progetti, Formazione, Attività operative,
-   Università, Contatti, Home — altri testi, Menu e piè di pagina**).
+   Università, Note, Contatti, Home — altri testi, Menu e piè di pagina**).
 4. Nei campi scrivi a sinistra **IT** (italiano) e a destra **EN** (inglese).
    Invio va a capo anche sul sito.
 5. Premi il pulsante giallo **«Salva modifiche»**: diventa verde con «Salvato».
@@ -109,7 +110,8 @@ dell'editor. In ordine di importanza:
 | **Formazione** | I 4 percorsi T-01…T-04, i passi del metodo, i destinatari | testo di esempio |
 | **Attività operative** | I 4 servizi, le 5 fasi, le regole di ingaggio | testo di esempio |
 | **Università** | Le collaborazioni reali (ateneo, attività, anno) al posto delle tre righe segnaposto | da compilare |
-| **Contatti** | Email già impostata (`tonicapo@hotmail.com`); aggiungi GitHub e LinkedIn; tempi di risposta | quasi pronto |
+| **Note** | La prima nota «Come ho fatto CASPA»: otto paragrafi e il riquadro «In sintesi» | pronta |
+| **Contatti** | Email già impostata (`tonicapo@hotmail.com`) e GitHub già collegato (`github.com/tonicapo67`); LinkedIn non configurato; tempi di risposta | quasi pronto |
 | **Menu e piè di pagina** | Voci del menu, testi del piè di pagina, copyright | pronto |
 
 Consiglio: comincia da **Profilo** (le tre finestre) e da **due progetti veri**.
