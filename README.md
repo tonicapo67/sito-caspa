@@ -40,12 +40,16 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
 | `training.html` | Catalogo percorsi, metodo, destinatari |
 | `operations.html` | Attività operative, metodo di ingaggio, regole di ingaggio |
 | `university.html` | Collaborazioni universitarie e proposte per studenti e docenti |
+| `notes.html` | Note e appunti: prima nota «Come ho fatto CASPA» |
 | `contact.html` | Email, canali, guida su cosa scrivere, segnalazioni responsabili |
 | `assets/css/style.css` | Tutto lo stile (palette, tipografia, layout, animazioni, responsive) |
 | `assets/js/config.js` | **Email e profili social**: unico punto da modificare |
 | `assets/js/i18n.js` | Dizionario inglese (i testi italiani sono nelle pagine HTML) |
 | `assets/js/main.js` | Lingua, menu mobile, filtri progetti, finestre del profilo, comparse allo scroll |
 | `assets/img/favicon.svg` | Favicon (il logo è un SVG inline nelle pagine) |
+| `assets/img/og-image.png` | Immagine di anteprima per i link condivisi (1200×630) |
+| `robots.txt` | Regole per i motori di ricerca (indica anche la sitemap) |
+| `sitemap.xml` | Elenco degli indirizzi del sito per i motori di ricerca |
 | `modifica.py` | Editor visuale dei testi: si avvia con `python3 modifica.py` e scrive nei file del sito |
 | `INIZIA-QUI.md` | Il progetto in un foglio solo: 4 fasi, dalla cartella di lavoro al sito online |
 | `COMANDI-TERMINALE.md` | Tutti i comandi da terminale (Linux Lite) per le 4 fasi |
@@ -56,9 +60,9 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
 1. **Nome** — il sito è già impostato su **CASPA** in tutte le pagine `.html`
    (testata, footer, `<title>`, meta) e in `assets/js/i18n.js` (voci `meta.*`).
    Per cambiarlo: ricerca e sostituzione di `CASPA`.
-2. **Email e social** — l'email è già impostata su `tonicapo@hotmail.com` in `assets/js/config.js`
-   e viene aggiornata automaticamente in tutti i link del sito. In `config.js` restano da sostituire
-   `github` e `linkedin` (ora puntano a `tuonome`).
+2. **Email e social** — l'email è già impostata su `tonicapo@hotmail.com` e il profilo GitHub
+   su `https://github.com/tonicapo67`, entrambi in `assets/js/config.js`: i link del sito si
+   aggiornano da soli. LinkedIn non è configurato; se serve, aggiungi `linkedin` in `config.js`.
 3. **Profilo (finestre vuote)** — in `index.html` la sezione Profilo contiene tre finestre cliccabili
    `S-01`, `S-02`, `S-03` (Percorso di studi, Certificazioni, Aree di specializzazione).
    - Per popolarne una: dentro il pulsante `<button ... data-slot="s1">` sostituisci
@@ -85,9 +89,12 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
    Collaborazioni con ateneo, attività e anno reali; aggiorna o rimuovi il badge
    "Sezione da compilare" (`university.collab.badge`) e la nota (`university.collab.note`).
 8. **Contatti** — `contact.html` (testi, tempi di risposta, segnalazioni).
-9. **Logo e favicon** — il marchio è un SVG esagonale con reticolo, ripetuto in testata e footer
-   di ogni pagina. Sostituiscilo con il tuo (o modifica i colori in `style.css`).
-10. **Testi inglesi** — ogni volta che cambi un testo italiano, aggiorna la voce corrispondente
+9. **Note** — `notes.html`: la prima nota è «Come ho fatto CASPA» (paragrafi + riquadro
+   «In sintesi»); i testi inglesi sono nelle voci `notes.*` di `i18n.js`. Per una nuova nota
+   si copia la sezione e si aggiungono le relative voci.
+10. **Logo e favicon** — il marchio è un SVG esagonale con reticolo, ripetuto in testata e footer
+    di ogni pagina. Sostituiscilo con il tuo (o modifica i colori in `style.css`).
+11. **Testi inglesi** — ogni volta che cambi un testo italiano, aggiorna la voce corrispondente
     in `assets/js/i18n.js`.
 
 ## Come funzionano le traduzioni
@@ -100,6 +107,17 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
 - I valori vengono inseriti come HTML: puoi usare entità (`&ldquo;`, `&rarr;`) e semplici tag.
 - Per aggiungere una chiave: mettila nell'HTML con `data-i18n="nuova.chiave"` e aggiungi
   `"nuova.chiave": "Testo inglese"` in `i18n.js`. Attenzione a virgole e virgolette.
+
+## SEO e anteprime social
+
+Tutte le pagine hanno `<title>`, meta description, `link rel="canonical"`, i tag Open Graph
+e Twitter Card con l'immagine `assets/img/og-image.png` (1200×630). Nella radice ci sono
+`robots.txt` e `sitemap.xml`: quando aggiungi o modifichi una pagina, aggiorna il suo
+`lastmod` nella sitemap.
+
+In `index.html` c'è il tag `google-site-verification` di Google Search Console: la proprietà
+`https://tonicapo67.github.io/sito-caspa/` è verificata, la sitemap è stata inviata e le pagine
+sono state segnalate per l'indicizzazione.
 
 ## Pubblicazione
 
@@ -115,8 +133,6 @@ Il sito è fatto di soli file statici: qualsiasi hosting statico va bene.
 
 ### Miglioramenti consigliati dopo la pubblicazione
 
-- Sostituisci i tag Open Graph (`og:title`, `og:description`) anche nelle pagine interne e
-  aggiungi un'immagine social (`og:image`) quando avrai un'anteprima grafica.
 - Se vuoi un modulo di contatto senza gestire un server: Netlify Forms (attributo `data-netlify="true"`)
   o Formspree. Oggi il sito usa solo link `mailto:`.
 - Per una SEO bilingue più forte si possono creare due versioni con URL dedicati (`/it/` e `/en/`)
