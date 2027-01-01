@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 I18N = ROOT / "assets" / "js" / "i18n.js"
 CONFIG = ROOT / "assets" / "js" / "config.js"
-PAGES = ["index.html", "projects.html", "training.html", "operations.html", "university.html", "contact.html"]
+PAGES = ["index.html", "projects.html", "training.html", "operations.html", "university.html", "notes.html", "contact.html"]
 
 
 # --------------------------------------------------------------------------
@@ -61,6 +61,7 @@ NAV_LABELS = {
     "nav.training": "Formazione",
     "nav.operations": "Attività operative",
     "nav.university": "Università",
+    "nav.notes": "Note",
     "nav.contact": "Contatti",
 }
 
@@ -191,6 +192,22 @@ def university_blocks():
     return blocks
 
 
+def notes_blocks():
+    blocks = [
+        block("Intestazione della pagina", "notes.kicker", "notes.title", "notes.lead"),
+        block("Nota 01 — intestazione", "notes.a1.kicker", "notes.a1.title", "notes.a1.lead"),
+        block("Nota 01 — paragrafi",
+              *[{"key": "notes.a1.p%d" % i, "label": "Paragrafo %d" % i} for i in range(1, 9)]),
+    ]
+    facts = []
+    for i in range(1, 6):
+        facts.append({"key": "notes.facts.f%d.t" % i, "label": "Voce %d — etichetta" % i})
+        facts.append({"key": "notes.facts.f%d.v" % i, "label": "Voce %d — valore" % i})
+    blocks.append(block("Nota 01 — scheda riassuntiva", "notes.facts.title", *facts))
+    blocks.append(block("Nota 01 — riga di chiusura", "notes.a1.meta"))
+    return blocks
+
+
 def contact_blocks():
     blocks = [
         block("Intestazione della pagina", "contact.kicker", "contact.title", "contact.lead"),
@@ -248,6 +265,7 @@ def common_blocks():
                         {"key": "meta.training.title", "label": "Formazione"},
                         {"key": "meta.operations.title", "label": "Attività operative"},
                         {"key": "meta.university.title", "label": "Università"},
+                        {"key": "meta.notes.title", "label": "Note"},
                         {"key": "meta.contact.title", "label": "Contatti"}))
     return blocks
 
@@ -270,6 +288,7 @@ CURATED = [
     {"id": "formazione", "label": "Formazione", "blocks": training_blocks()},
     {"id": "operazioni", "label": "Attività operative", "blocks": operations_blocks()},
     {"id": "universita", "label": "Università", "blocks": university_blocks()},
+    {"id": "note", "label": "Note", "blocks": notes_blocks()},
     {"id": "contatti", "label": "Contatti", "blocks": contact_blocks()},
     {"id": "home", "label": "Home — altri testi", "blocks": home_extra_blocks()},
     {"id": "comune", "label": "Menu e piè di pagina", "blocks": common_blocks()},

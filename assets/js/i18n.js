@@ -301,7 +301,7 @@ window.SITE_I18N = {
     "university.cta.btn": "Contact CASPA",
 
     /* ---------- Contatti ---------- */
-    "contact.kicker": "05 — Contact",
+    "contact.kicker": "06 — Contact",
     "contact.title": "Contact",
     "contact.lead": "For projects, training, operations or university collaborations. A reply usually arrives within two or three business days.",
 
@@ -326,6 +326,37 @@ window.SITE_I18N = {
     "contact.disclosure.kicker": "03 — Security",
     "contact.disclosure.title": "Responsible disclosure",
     "contact.disclosure.subject": "Suggested subject: Security",
-    "contact.disclosure.text": "If you have found a vulnerability in a system attributable to CASPA, email the address above with the subject &ldquo;Security&rdquo;. Describe the issue, reproduction steps and estimated impact. Do not include third-party sensitive data and do not test beyond what is necessary to demonstrate the issue."
+    "contact.disclosure.text": "If you have found a vulnerability in a system attributable to CASPA, email the address above with the subject &ldquo;Security&rdquo;. Describe the issue, reproduction steps and estimated impact. Do not include third-party sensitive data and do not test beyond what is necessary to demonstrate the issue.",
+
+    /* ---------- Note ---------- */
+    "meta.notes.title": "Notes — CASPA",
+    "meta.notes.desc": "Notes and write-ups from CASPA: how the site is built, the working method and a few practical lessons on cybersecurity.",
+    "nav.notes": "Notes",
+    "notes.kicker": "05 — Notes",
+    "notes.title": "Notes",
+    "notes.lead": "Working notes: how the site is built, what I learned making it, and the method behind the work.",
+    "notes.a1.kicker": "Note 01",
+    "notes.a1.title": "How I built CASPA",
+    "notes.a1.lead": "A static, bilingual site, published on GitHub Pages and updated one step at a time.",
+    "notes.a1.p1": "CASPA is a static site: a few HTML pages — Home, Projects, Training, Operations, University, Notes and Contact — one stylesheet, a small JavaScript file for bilingual support. No framework, no database, no admin panel to protect.",
+    "notes.a1.p2": "Going static is also a security choice. An HTML page runs no code on the server, has no login to defend and stores no data about the people who read it: no cookies, no analytics, no tracking. The site does not know who opens it, and that is fine.",
+    "notes.a1.p3": "Italian text lives directly in the pages; English text lives in a dictionary, assets/js/i18n.js. The IT/EN button in the top right reapplies the strings and remembers the choice; the same result comes from adding ?lang=en to the address.",
+    "notes.a1.p4": "To change the texts without touching the code there is modifica.py: run it locally with python3 modifica.py, and a form opens in the browser with every field of the site — Italian on the left, English on the right — and &ldquo;Save changes&rdquo; rewrites the pages.",
+    "notes.a1.p5": "Publishing goes through a public repository on GitHub. Work locally, check the preview, then three commands: git add, git commit, git push. GitHub Pages serves the updated files in a minute or two, over HTTPS.",
+    "notes.a1.p6": "The last step was about search: a description under the title for every page, a canonical address, robots.txt, sitemap.xml, Open Graph and Twitter tags with a 1200×630 image, and verification on Google Search Console. They help search engines understand what the site contains, and show a decent preview when the link is shared.",
+    "notes.a1.p7": "What I learned: go one step at a time, check before publishing, prefer a few things done well to many piled up. After all, the site is mostly an exercise in method.",
+    "notes.a1.p8": "This is the first note. The next ones will cover the projects once they are published, and some technical notes on what works and what does not.",
+    "notes.a1.meta": "Note 01 · 1 January 2027 · 3 min read",
+    "notes.facts.title": "At a glance",
+    "notes.facts.f1.t": "Technology",
+    "notes.facts.f1.v": "HTML · CSS · JavaScript",
+    "notes.facts.f2.t": "Hosting",
+    "notes.facts.f2.v": "GitHub Pages",
+    "notes.facts.f3.t": "Languages",
+    "notes.facts.f3.v": "Italian · English",
+    "notes.facts.f4.t": "Cost",
+    "notes.facts.f4.v": "None",
+    "notes.facts.f5.t": "Cookies and trackers",
+    "notes.facts.f5.v": "None"
   }
 };

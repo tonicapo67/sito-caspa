@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.notes.title">Note — CASPA</title>
+  <meta name="description" data-i18n-attr="content:meta.notes.desc" content="Note e appunti di CASPA: come è fatto il sito, il metodo di lavoro e qualche lezione pratica sulla sicurezza informatica.">
+  <meta name="theme-color" content="#060a0f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://tonicapo67.github.io/sito-caspa/notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CASPA">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Note — CASPA">
+  <meta property="og:description" content="Note e appunti di CASPA: come è fatto il sito, il metodo di lavoro e qualche lezione pratica sulla sicurezza informatica.">
+  <meta property="og:url" content="https://tonicapo67.github.io/sito-caspa/notes.html">
+  <meta property="og:image" content="https://tonicapo67.github.io/sito-caspa/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CASPA — Cyber Security">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Note — CASPA">
+  <meta name="twitter:description" content="Note e appunti di CASPA: come è fatto il sito, il metodo di lavoro e qualche lezione pratica sulla sicurezza informatica.">
+  <meta name="twitter:image" content="https://tonicapo67.github.io/sito-caspa/assets/img/og-image.png">
+</head>
+<body data-page="notes">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <p class="utility-tag" data-i18n="utility.tag">Sicurezza informatica · Ricerca · Operazioni</p>
+      <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+          <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">CASPA</span>
+          <span class="brand-sub">Cyber Security</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Apri il menu" data-i18n-attr="aria-label:nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="primaryNav" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects">Progetti</a>
+        <a href="training.html" data-i18n="nav.training">Formazione</a>
+        <a href="operations.html" data-i18n="nav.operations">Attività operative</a>
+        <a href="university.html" data-i18n="nav.university">Università</a>
+        <a href="notes.html" aria-current="page" data-i18n="nav.notes">Note</a>
+        <a href="contact.html" data-i18n="nav.contact">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <span class="page-watermark" aria-hidden="true">05</span>
+      <div class="container">
+        <p class="kicker" data-i18n="notes.kicker">05 — Appunti</p>
+        <h1 class="page-title" data-i18n="notes.title">Note</h1>
+        <p class="page-lead" data-i18n="notes.lead">Appunti di lavoro: come è fatto il sito, cosa ho imparato costruendolo e il metodo che sta dietro alle attività.</p>
+      </div>
+    </section>
+
+    <!-- ============ NOTA 01 ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="notes.a1.kicker">Nota 01</p>
+            <h2 class="section-title" data-i18n="notes.a1.title">Come ho fatto CASPA</h2>
+            <p class="section-lead" data-i18n="notes.a1.lead">Un sito statico e bilingue, pubblicato su GitHub Pages e aggiornato una tappa alla volta.</p>
+          </div>
+        </div>
+
+        <div class="split" data-reveal>
+          <article class="prose">
+            <p data-i18n="notes.a1.p1">CASPA è un sito statico: poche pagine HTML — Home, Progetti, Formazione, Attività operative, Università, Note e Contatti — un foglio di stile, un piccolo script JavaScript per il bilinguismo. Nessun framework, nessun database, nessun pannello di amministrazione da proteggere.</p>
+            <p data-i18n="notes.a1.p2">La scelta dello statico è anche una scelta di sicurezza. Una pagina HTML non esegue codice sul server, non ha un accesso da difendere e non conserva dati di chi la legge: niente cookie, niente statistiche, niente tracciamento. Il sito non sa chi lo apre, e va bene così.</p>
+            <p data-i18n="notes.a1.p3">I testi italiani stanno direttamente nelle pagine; quelli inglesi vivono in un dizionario, assets/js/i18n.js. Il pulsante IT/EN in alto a destra riapplica le stringhe e ricorda la scelta; lo stesso risultato si ottiene aggiungendo ?lang=en all'indirizzo.</p>
+            <p data-i18n="notes.a1.p4">Per cambiare i testi senza mettere mano al codice c'è modifica.py: si avvia in locale con python3 modifica.py, si apre nel browser un modulo con tutti i campi del sito — italiano a sinistra, inglese a destra — e «Salva modifiche» riscrive le pagine.</p>
+            <p data-i18n="notes.a1.p5">La pubblicazione passa da un repository pubblico su GitHub. Si lavora in locale, si controlla l'anteprima, poi tre comandi: git add, git commit, git push. GitHub Pages serve i file aggiornati in un minuto o due, con HTTPS.</p>
+            <p data-i18n="notes.a1.p6">L'ultima tappa ha riguardato la ricerca: descrizione sotto il titolo per ogni pagina, indirizzo canonico, robots.txt, sitemap.xml, i tag Open Graph e Twitter con un'immagine 1200×630 e la verifica su Google Search Console. Servono a far capire ai motori di ricerca che cosa contiene il sito, e a mostrare un'anteprima decente quando il link viene condiviso.</p>
+            <p data-i18n="notes.a1.p7">Cosa ho imparato: procedere una tappa alla volta, verificare prima di pubblicare, preferire poche cose fatte bene a molte cose accatastate. Del resto il sito è soprattutto un esercizio di metodo.</p>
+            <p data-i18n="notes.a1.p8">Questa è la prima nota. Le prossime racconteranno i progetti quando saranno pubblicati, e qualche appunto tecnico su cosa funziona e cosa no.</p>
+            <p class="note" data-i18n="notes.a1.meta">Nota 01 · 1 gennaio 2027 · 3 minuti di lettura</p>
+          </article>
+
+          <aside class="fact-panel">
+            <p class="fact-panel-title" data-i18n="notes.facts.title">In sintesi</p>
+            <dl>
+              <div class="fact">
+                <dt data-i18n="notes.facts.f1.t">Tecnologia</dt>
+                <dd data-i18n="notes.facts.f1.v">HTML · CSS · JavaScript</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="notes.facts.f2.t">Pubblicazione</dt>
+                <dd data-i18n="notes.facts.f2.v">GitHub Pages</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="notes.facts.f3.t">Lingue</dt>
+                <dd data-i18n="notes.facts.f3.v">Italiano · Inglese</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="notes.facts.f4.t">Costi</dt>
+                <dd data-i18n="notes.facts.f4.v">Nessuno</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="notes.facts.f5.t">Cookie e traccianti</dt>
+                <dd data-i18n="notes.facts.f5.v">Nessuno</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 3 58 17v26L32 61 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M32 11 50 21v20L32 53 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+              <path d="M32 13v9M32 42v9M13 32h9M42 32h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">CASPA</span>
+              <span class="brand-sub">Cyber Security</span>
+            </span>
+          </a>
+          <p data-i18n="footer.about">CASPA — sicurezza informatica: progetti, formazione, attività operative e collaborazioni universitarie.</p>
+          <span class="footer-badge" data-i18n="footer.badge">Nessun cookie · nessun tracciamento</span>
+        </div>
+
+        <nav class="footer-col" aria-label="Navigazione del piè di pagina" data-i18n-attr="aria-label:footer.navLabel">
+          <p class="footer-heading" data-i18n="footer.nav">Naviga</p>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+            <li><a href="notes.html" data-i18n="nav.notes">Note</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contatti</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.areas">Aree</p>
+          <ul>
+            <li><a href="projects.html" data-i18n="nav.projects">Progetti</a></li>
+            <li><a href="training.html" data-i18n="nav.training">Formazione</a></li>
+            <li><a href="operations.html" data-i18n="nav.operations">Attività operative</a></li>
+            <li><a href="university.html" data-i18n="nav.university">Università</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footer.contacts">Contatti</p>
+          <address>
+            <a href="mailto:tonicapo@hotmail.com" data-email-link data-email>tonicapo@hotmail.com</a><br>
+            <span data-i18n="footer.remote">Disponibile da remoto</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 CASPA. Tutti i diritti riservati.</p>
+        <p data-i18n="footer.built">Sito statico · HTML · CSS · JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
