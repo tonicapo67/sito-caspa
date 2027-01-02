@@ -84,6 +84,8 @@ qui sotto). Gli altri file si toccano solo per cambiare grafica o struttura.
    Università, Note, Contatti, Home — altri testi, Menu e piè di pagina**).
 4. Nei campi scrivi a sinistra **IT** (italiano) e a destra **EN** (inglese).
    Invio va a capo anche sul sito.
+   Nella scheda **Progetti** c'è anche il riquadro **«Aggiungi un nuovo progetto»**:
+   compili i campi e al salvataggio l'editor crea la scheda P-xx con i filtri.
 5. Premi il pulsante giallo **«Salva modifiche»**: diventa verde con «Salvato».
 6. Torna sul sito e premi **F5** (Ctrl+F5 se non cambia nulla). Clicca **EN** in alto a destra
    per controllare l'inglese.
@@ -106,7 +108,7 @@ dell'editor. In ordine di importanza:
 | Dove | Cosa scrivere | Stato |
 | --- | --- | --- |
 | **Profilo** | Finestra S-01 Percorso di studi; S-02 Certificazioni; S-03 Aree di specializzazione | vuote (segnaposto) |
-| **Progetti** | Le 6 schede P-01…P-06: titolo, descrizione, stato, categoria e anno. I tag si cambiano solo nel file `projects.html` | schede di esempio |
+| **Progetti** | Le schede P-xx si creano dall'editor con «Aggiungi un nuovo progetto»: area, stato, titolo, descrizione, tag, categoria e anno | nessuna scheda (c'è il riquadro «Work in progress») |
 | **Formazione** | I 4 percorsi T-01…T-04, i passi del metodo, i destinatari | testo di esempio |
 | **Attività operative** | I 4 servizi, le 5 fasi, le regole di ingaggio | testo di esempio |
 | **Università** | Le collaborazioni reali (ateneo, attività, anno) al posto delle tre righe segnaposto | da compilare |

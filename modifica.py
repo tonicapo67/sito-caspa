@@ -113,23 +113,110 @@ def block(title, *fields):
 # Organizzazione del sito: pagine -> riquadri -> campi
 # --------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------
+# Progetti: schede presenti nel file, filtri, nuova scheda
+# --------------------------------------------------------------------------
+
+PROJECT_AREAS = [
+    ("difesa", "Difesa"),
+    ("offensiva", "Offensiva"),
+    ("ricerca", "Ricerca"),
+    ("tooling", "Tooling"),
+]
+
+PROJECT_BADGES = [
+    ("badge--progress", "In corso (giallo)"),
+    ("badge--done", "Completato (verde)"),
+    ("badge--proto", "Prototipo (azzurro)"),
+]
+
+# valore data-filter, testo italiano del pulsante, chiave i18n, testo inglese
+PROJECT_FILTERS = [
+    ("all", "Tutti", "projects.filter.all", "All"),
+    ("difesa", "Difesa", "projects.filter.defense", "Defense"),
+    ("offensiva", "Offensiva", "projects.filter.offense", "Offensive"),
+    ("ricerca", "Ricerca", "projects.filter.research", "Research"),
+    ("tooling", "Tooling", "projects.filter.tooling", "Tooling"),
+]
+
+CARD_RE = re.compile(r'[ \t]*<article\b[^>]*\bclass="card"[^>]*>.*?</article>[ \t]*\n?', re.S)
+
+
+def read_projects_html():
+    path = ROOT / "projects.html"
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def project_cards(text):
+    """Elenca le schede progetto trovate in projects.html, nell'ordine del file."""
+    cards = []
+    for m in CARD_RE.finditer(text):
+        card_html = m.group(0)
+        mpref = re.search(r'data-i18n="(projects\.p\d+)\.title"', card_html)
+        if not mpref:
+            continue
+        mnum = re.search(r'class="card-num"[^>]*>\s*([^<]+?)\s*<', card_html)
+        mcat = re.search(r'data-category="([^"]+)"', card_html)
+        mtags = re.search(r'<ul class="tag-list">(.*?)</ul>', card_html, re.S)
+        tags = []
+        if mtags:
+            tags = [html.unescape(t).strip() for t in re.findall(r'<li class="tag">(.*?)</li>', mtags.group(1), re.S)]
+            tags = [t for t in tags if t]
+        cards.append({
+            "num": html.unescape(mnum.group(1)) if mnum else "",
+            "category": mcat.group(1) if mcat else "",
+            "prefix": mpref.group(1),
+            "tags": tags,
+        })
+    return cards
+
+
+def next_project_num(text):
+    nums = [int(m.group(1)) for m in re.finditer(r'data-i18n="projects\.p(\d+)\.title"', text)]
+    return (max(nums) + 1) if nums else 1
+
+
+def new_project_block(next_num):
+    """Riquadro per creare una scheda nuova (i campi non esistono ancora nel sito)."""
+    return block(
+        "Aggiungi un nuovo progetto — sarà P-%02d" % next_num,
+        {"key": "new.category", "label": "Area del progetto (decide il filtro)", "kind": "select",
+         "options": [{"value": v, "label": l} for v, l in PROJECT_AREAS], "it": "difesa"},
+        {"key": "new.badge", "label": "Colore dello stato", "kind": "select",
+         "options": [{"value": v, "label": l} for v, l in PROJECT_BADGES], "it": "badge--progress"},
+        {"key": "new.status", "label": "Stato (es. In corso · Completato · Prototipo)", "it": "", "en": ""},
+        {"key": "new.title", "label": "Titolo del progetto", "it": "", "en": ""},
+        {"key": "new.desc", "label": "Descrizione (una o due frasi)", "it": "", "en": ""},
+        {"key": "new.tags", "label": "Tag separati da virgola (es. Linux, CIS, Automation)", "kind": "tags", "it": "", "en": ""},
+        {"key": "new.cat", "label": "Categoria e anno (es. Difesa · 2027)", "it": "", "en": ""},
+        {"key": "new.hidewip", "label": "Nascondi il riquadro «Work in progress» (consigliato col primo progetto)", "kind": "check", "it": "1"},
+    )
+
+
 def projects_blocks():
+    text = read_projects_html()
+    cards = project_cards(text)
     blocks = [block("Intestazione della pagina", "projects.kicker", "projects.title", "projects.lead")]
-    for i in range(1, 7):
+    blocks.append(block("Riquadro «Work in progress»", "projects.wip.title", "projects.wip.badge", "projects.wip.text"))
+    for c in cards:
+        p = c["prefix"]
         blocks.append(block(
-            "Scheda progetto P-0%d" % i,
-            {"key": "projects.p%d.status" % i, "label": "Stato (per esempio: Completato · In corso · Prototipo)"},
-            {"key": "projects.p%d.title" % i, "label": "Titolo del progetto"},
-            {"key": "projects.p%d.desc" % i, "label": "Descrizione"},
-            {"key": "projects.p%d.cat" % i, "label": "Categoria e anno (per esempio: Difesa · 2026)"},
+            "Scheda progetto %s" % (c["num"] or p),
+            {"key": p + ".status", "label": "Stato (per esempio: Completato · In corso · Prototipo)"},
+            {"key": p + ".title", "label": "Titolo del progetto"},
+            {"key": p + ".desc", "label": "Descrizione"},
+            {"key": p + ".cat", "label": "Categoria e anno (per esempio: Difesa · 2026)"},
+            {"key": p + ".tags", "label": "Tag separati da virgola (non si traducono)", "kind": "tags"},
+            {"key": p + ".delete", "label": "Rimuovi questa scheda quando premi Salva", "kind": "check"},
         ))
+    blocks.append(new_project_block(next_project_num(text)))
     blocks.append(block("Filtri dell'elenco (pulsanti sopra le schede)",
                         {"key": "projects.filter.all", "label": "Tutti"},
                         {"key": "projects.filter.defense", "label": "Difesa"},
                         {"key": "projects.filter.offense", "label": "Offensiva"},
                         {"key": "projects.filter.research", "label": "Ricerca"},
                         {"key": "projects.filter.tooling", "label": "Tooling"}))
-    blocks.append(block("Nota e invito finale", "projects.note", "projects.cta.title", "projects.cta.text", "projects.cta.btn"))
+    blocks.append(block("Nota e invito finale", "projects.cta.title", "projects.cta.text", "projects.cta.btn"))
     return blocks
 
 
@@ -284,7 +371,7 @@ CURATED = [
         block("Finestre vuote — testo segnaposto (uguale per tutte)",
               {"key": "home.slots.empty", "label": "Testo mostrato finché una finestra è vuota"}),
     ]},
-    {"id": "progetti", "label": "Progetti", "blocks": projects_blocks()},
+    {"id": "progetti", "label": "Progetti", "blocks": None},  # letto al momento: le schede crescono
     {"id": "formazione", "label": "Formazione", "blocks": training_blocks()},
     {"id": "operazioni", "label": "Attività operative", "blocks": operations_blocks()},
     {"id": "universita", "label": "Università", "blocks": university_blocks()},
@@ -341,6 +428,22 @@ def set_en(text, key, value):
         def repl(m):
             return m.group(1) + '"' + key + '": "' + escape_js(value) + '",'
         return line_re.sub(repl, text, count=1), True
+
+    # Chiave nuova: si aggiunge in fondo alla sezione con lo stesso prefisso
+    # (per esempio "projects.p7.title" dopo l'ultima voce "projects.*").
+    prefix = key.split(".")[0]
+    anchor = re.compile(r'^([ \t]*)"' + re.escape(prefix) + r'\.[^"\n]*":\s*".*",?[ \t]*$', re.M)
+    found = None
+    for found in anchor.finditer(text):
+        pass
+    if found is not None:
+        indent = found.group(1)
+        head = text[:found.end()]
+        if not head.rstrip().endswith(","):
+            head += ","
+        new_line = '"' + key + '": "' + escape_js(value) + '",'
+        return head + "\n" + indent + new_line + text[found.end():], True
+
     anchor = re.compile(r'^([ \t]*)"home\.slots\.s3\.title":\s*".*",?[ \t]*$', re.M)
     m = anchor.search(text)
     if m:
@@ -385,14 +488,44 @@ def build_data():
     covered = set()
     pages_out = []
 
+    cards = project_cards(html_texts["projects.html"])
+
     for spec in CURATED:
         blocks_out = []
-        for b in spec["blocks"]:
+        spec_blocks = spec["blocks"] if spec["blocks"] is not None else projects_blocks()
+        for b in spec_blocks:
             fields_out = []
             for f in b["fields"]:
                 key = f["key"]
                 kind = f.get("kind", "text")
                 label = f.get("label") or auto_label(key)
+
+                # Riquadro «Aggiungi un nuovo progetto»: campi che non esistono
+                # ancora nel sito, quindi si mostrano sempre con i valori iniziali.
+                if key.startswith("new."):
+                    out = {"key": key, "label": label, "kind": kind,
+                           "it": f.get("it", ""), "en": f.get("en", "")}
+                    if f.get("options"):
+                        out["options"] = f["options"]
+                    fields_out.append(out)
+                    continue
+
+                # Tag di una scheda progetto: stanno in <ul class="tag-list">,
+                # non hanno una chiave di traduzione.
+                if kind == "tags":
+                    prefix = key.rsplit(".", 1)[0]
+                    card = next((c for c in cards if c["prefix"] == prefix), None)
+                    if card is None:
+                        continue
+                    fields_out.append({"key": key, "label": label, "kind": "tags",
+                                       "it": ", ".join(card["tags"]), "en": ""})
+                    continue
+
+                # Casella «Rimuovi questa scheda»: non ha testo, si spunta soltanto.
+                if kind == "check":
+                    fields_out.append({"key": key, "label": label, "kind": "check", "it": "", "en": ""})
+                    continue
+
                 if kind == "slot":
                     sid = key.split(".")[2]
                     it_raw = get_slot_body(index_text, sid)
@@ -450,11 +583,232 @@ def apply_settings(cfg_text, settings):
     return cfg_text
 
 
+# --------------------------------------------------------------------------
+# Scrittura delle schede progetto (nuove, tag, rimozione)
+# --------------------------------------------------------------------------
+
+def div_end(text, start):
+    """Dato l'indice di un '<div', restituisce l'indice subito dopo il '</div>' che lo chiude."""
+    pos = text.find(">", start) + 1
+    depth = 1
+    tag_re = re.compile(r"<div\b|</div\s*>", re.I)
+    while pos < len(text):
+        m = tag_re.search(text, pos)
+        if not m:
+            return len(text)
+        if m.group(0).lower().startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return m.end()
+        else:
+            depth += 1
+        pos = m.end()
+    return len(text)
+
+
+def find_div(text, cls):
+    """Trova il primo <div class="... cls ...">. Restituisce (inizio, fine) oppure None."""
+    pat = re.compile(r'<div\b[^>]*\bclass="[^"]*(?<![\w-])' + re.escape(cls) + r'(?![\w-])[^"]*"[^>]*>')
+    m = pat.search(text)
+    if not m:
+        return None
+    return m.start(), div_end(text, m.start())
+
+
+def cut_range(text, start, end):
+    """Toglie text[start:end] estendendo ai margini della riga (e al ritorno a capo)."""
+    ls = text.rfind("\n", 0, start) + 1
+    if text[ls:start].strip() == "":
+        start = ls
+    nl = text.find("\n", end)
+    if nl != -1 and text[end:nl].strip() == "":
+        end = nl + 1
+    return text[:start] + text[end:]
+
+
+def build_card_html(num, category, badge, prefix, status_it, title_it, desc_it, cat_it, tags):
+    items = "".join('<li class="tag">%s</li>' % html.escape(t, quote=False) for t in tags)
+    lines = [
+        '          <article class="card" data-category="%s" data-reveal>' % category,
+        '            <div class="card-top">',
+        '              <span class="card-num">%s</span>' % num,
+        '              <span class="badge %s" data-i18n="%s.status">%s</span>' % (badge, prefix, status_it),
+        '            </div>',
+        '            <h2 class="card-title" data-i18n="%s.title">%s</h2>' % (prefix, title_it),
+        '            <p class="card-text" data-i18n="%s.desc">%s</p>' % (prefix, desc_it),
+        '            <ul class="tag-list">',
+        '              %s' % items,
+        '            </ul>',
+        '            <p class="card-meta" data-i18n="%s.cat">%s</p>' % (prefix, cat_it),
+        '          </article>',
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_filters_html():
+    lines = ['        <div class="filters" role="group" aria-label="Filtra per area" data-i18n-attr="aria-label:projects.filters.label" data-reveal>']
+    for value, it_label, key, _en in PROJECT_FILTERS:
+        pressed = "true" if value == "all" else "false"
+        lines.append('          <button type="button" class="filter" data-filter="%s" aria-pressed="%s" data-i18n="%s">%s</button>' % (value, pressed, key, it_label))
+    lines.append('        </div>')
+    return "\n".join(lines) + "\n"
+
+
+def ensure_grid(text):
+    """Assicura barra filtri + <div class="grid-3">. Restituisce (testo, creato)."""
+    if find_div(text, "grid-3"):
+        return text, False
+    block = build_filters_html() + "\n" + '        <div class="grid-3">\n        </div>\n\n'
+    m = re.search(r'^[ \t]*<div class="cta-band', text, re.M)
+    if m:
+        return text[:m.start()] + block + text[m.start():], True
+    idx = text.find("</main>")
+    if idx != -1:
+        return text[:idx] + block + text[idx:], True
+    return text + block, True
+
+
+def add_card_to_grid(text, card_html):
+    loc = find_div(text, "grid-3")
+    if not loc:
+        return text, False
+    start, end = loc
+    close = text.rfind("</div>", start, end)
+    if close == -1:
+        return text, False
+    ls = text.rfind("\n", 0, close) + 1
+    if text[ls:close].strip() == "":
+        insert_at = ls
+        sep = "" if text[:insert_at].endswith("\n\n") else "\n"
+    else:
+        insert_at = close
+        sep = "\n"
+    return text[:insert_at] + sep + card_html + text[insert_at:], True
+
+
+def replace_card_tags(text, prefix, tags):
+    items = "".join('<li class="tag">%s</li>' % html.escape(t, quote=False) for t in tags)
+    for m in CARD_RE.finditer(text):
+        card_html = m.group(0)
+        if ('data-i18n="' + prefix + '.title"') not in card_html:
+            continue
+        mt = re.search(r'<ul class="tag-list">(.*?)</ul>', card_html, re.S)
+        if not mt:
+            return text, False
+        inner = ("\n              " + items + "\n            ") if items else "\n            "
+        new_block = card_html[:mt.start(1)] + inner + card_html[mt.end(1):]
+        return text[:m.start()] + new_block + text[m.end():], True
+    return text, False
+
+
+def remove_card(text, prefix):
+    for m in CARD_RE.finditer(text):
+        if ('data-i18n="' + prefix + '.title"') in m.group(0):
+            return cut_range(text, m.start(), m.end()), True
+    return text, False
+
+
+def remove_en_prefix(text, prefix):
+    return re.sub(r'^[ \t]*"' + re.escape(prefix) + r'\.[^"\n]*":\s*".*",?[ \t]*\n?', "", text, flags=re.M)
+
+
+def trim_empty_projects(text):
+    """Se non restano schede, toglie barra filtri e griglia vuota."""
+    if project_cards(text):
+        return text
+    for cls in ("filters", "grid-3"):
+        loc = find_div(text, cls)
+        if loc:
+            text = cut_range(text, loc[0], loc[1])
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+def remove_wip_panel(text):
+    loc = find_div(text, "collab-panel")
+    if not loc:
+        return text
+    return cut_range(text, loc[0], loc[1])
+
+
+def create_project(np, html_text, en_text):
+    """Crea una scheda progetto nuova (HTML + voci inglesi)."""
+    def val(name, lang):
+        return str((np.get("new." + name) or {}).get(lang, "") or "").strip()
+
+    title_it, title_en = val("title", "it"), val("title", "en")
+    desc_it, desc_en = val("desc", "it"), val("desc", "en")
+    status_it, status_en = val("status", "it"), val("status", "en")
+    cat_it, cat_en = val("cat", "it"), val("cat", "en")
+    tags_raw = val("tags", "it")
+    category = str((np.get("new.category") or {}).get("it", "") or "").strip()
+    badge = str((np.get("new.badge") or {}).get("it", "") or "").strip()
+    hidewip = str((np.get("new.hidewip") or {}).get("it", "")).strip() in ("1", "true", "on", "si", "sì")
+
+    if not any([title_it, title_en, desc_it, desc_en, status_it, status_en, cat_it, cat_en, tags_raw]):
+        return {"errors": []}
+
+    errors = []
+    checks = [
+        ("Titolo", "it", title_it), ("Titolo", "en", title_en),
+        ("Descrizione", "it", desc_it), ("Descrizione", "en", desc_en),
+        ("Stato", "it", status_it), ("Stato", "en", status_en),
+        ("Categoria e anno", "it", cat_it), ("Categoria e anno", "en", cat_en),
+    ]
+    for name, lang, value in checks:
+        if not value:
+            errors.append("Nuovo progetto: manca «%s» in %s" % (name, "italiano" if lang == "it" else "inglese"))
+    if category not in dict(PROJECT_AREAS):
+        errors.append("Nuovo progetto: area non valida (%s)" % (category or "vuota"))
+    if badge not in dict(PROJECT_BADGES):
+        badge = "badge--progress"
+    if errors:
+        return {"errors": errors}
+
+    nums = [int(m.group(1)) for m in re.finditer(r'data-i18n="projects\.p(\d+)\.title"', html_text)]
+    n = (max(nums) + 1) if nums else 1
+    prefix = "projects.p%d" % n
+    while ('"' + prefix + ".") in en_text:
+        n += 1
+        prefix = "projects.p%d" % n
+    num = "P-%02d" % n
+
+    tags = [t.strip() for t in re.split(r"[,;\n]", tags_raw) if t.strip()]
+    card_html = build_card_html(num, category, badge, prefix,
+                                clean_for_html(status_it), clean_for_html(title_it),
+                                clean_for_html(desc_it), clean_for_html(cat_it), tags)
+
+    html_text, grid_created = ensure_grid(html_text)
+    html_text, ok = add_card_to_grid(html_text, card_html)
+    if not ok:
+        return {"errors": ["Nuovo progetto: non trovo la griglia delle schede in projects.html"]}
+
+    if hidewip:
+        html_text = remove_wip_panel(html_text)
+    html_text = re.sub(r"\n{3,}", "\n\n", html_text)
+
+    if grid_created:
+        for _v, _it, key, en_label in PROJECT_FILTERS:
+            en_text, _ = set_en(en_text, key, en_label)
+        en_text, _ = set_en(en_text, "projects.filters.label", "Filter by area")
+
+    en_text, _ = set_en(en_text, prefix + ".status", clean_for_html(status_en))
+    en_text, _ = set_en(en_text, prefix + ".title", clean_for_html(title_en))
+    en_text, _ = set_en(en_text, prefix + ".cat", clean_for_html(cat_en))
+    en_text, _ = set_en(en_text, prefix + ".desc", clean_for_html(desc_en))
+
+    return {"errors": [], "created": True, "html": html_text, "en": en_text, "num": num}
+
+
 def save_all(payload):
     updates = payload.get("updates") or []
     settings = payload.get("settings") or {}
+    newproj = payload.get("newproject") or {}
     errors = []
     saved = 0
+    created = 0
+    deleted = 0
+    created_num = ""
+    deletions = []
 
     html_texts = {p: (ROOT / p).read_text(encoding="utf-8") for p in PAGES}
     en_text = I18N.read_text(encoding="utf-8")
@@ -467,6 +821,26 @@ def save_all(payload):
         kind = u.get("kind", "text")
         it_value = u.get("it", "")
         en_value = u.get("en", "")
+
+        # Casella «Rimuovi questa scheda»: l'eliminazione vera avviene dopo,
+        # così le modifiche agli altri testi si applicano prima.
+        if kind == "check":
+            if key.endswith(".delete") and str(it_value).strip() in ("1", "true", "on", "si", "sì"):
+                deletions.append(key[:-7])
+            continue
+
+        # Tag di una scheda: vivono dentro <ul class="tag-list">, non in i18n.
+        if kind == "tags":
+            prefix = key.rsplit(".", 1)[0]
+            tags = [t.strip() for t in re.split(r"[,;\n]", str(it_value)) if t.strip()]
+            new_html, ok = replace_card_tags(html_texts["projects.html"], prefix, tags)
+            if not ok:
+                errors.append("Scheda non trovata per i tag: " + key)
+                continue
+            html_texts["projects.html"] = new_html
+            touched_html.add("projects.html")
+            saved += 1
+            continue
 
         if kind == "slot":
             m = re.fullmatch(r"home\.slots\.(s\d)\.body", key)
@@ -509,6 +883,32 @@ def save_all(payload):
                 errors.append("Non riesco ad aggiornare l'inglese di: " + key)
         saved += 1
 
+    # Eliminazioni delle schede spuntate con «Rimuovi questa scheda»
+    for prefix in deletions:
+        new_html, ok = remove_card(html_texts["projects.html"], prefix)
+        if not ok:
+            errors.append("Scheda non trovata da rimuovere: " + prefix)
+            continue
+        html_texts["projects.html"] = new_html
+        touched_html.add("projects.html")
+        en_text = remove_en_prefix(en_text, prefix)
+        touched_en = True
+        deleted += 1
+    if deleted:
+        html_texts["projects.html"] = trim_empty_projects(html_texts["projects.html"])
+
+    # Nuovo progetto compilato nel riquadro «Aggiungi un nuovo progetto»
+    if newproj:
+        res_new = create_project(newproj, html_texts["projects.html"], en_text)
+        errors.extend(res_new.get("errors") or [])
+        if res_new.get("created"):
+            html_texts["projects.html"] = res_new["html"]
+            en_text = res_new["en"]
+            touched_html.add("projects.html")
+            touched_en = True
+            created = 1
+            created_num = res_new.get("num", "")
+
     # Se qualcosa non e' andato, non si scrive nulla: il sito resta com'era.
     if errors:
         return {"ok": False, "saved": 0, "errors": errors}
@@ -523,7 +923,8 @@ def save_all(payload):
         cfg_text = apply_settings(cfg_text, settings)
         CONFIG.write_text(cfg_text, encoding="utf-8")
 
-    return {"ok": True, "saved": saved, "errors": []}
+    return {"ok": True, "saved": saved, "errors": [], "created": created,
+            "deleted": deleted, "num": created_num}
 
 
 # --------------------------------------------------------------------------
@@ -573,6 +974,10 @@ UI_HTML = r"""<!doctype html>
   textarea { width:100%; resize:none; min-height:38px; background:var(--panel2); color:var(--ink);
              border:1px solid var(--line); border-radius:7px; padding:8px 10px; font:inherit; font-size:14px; line-height:1.45; overflow:hidden; }
   textarea:focus { outline:2px solid rgba(216,166,58,.55); border-color:transparent; }
+  select.pick { width:100%; background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+                border-radius:7px; padding:8px 10px; font:inherit; font-size:14px; }
+  select.pick:focus { outline:2px solid rgba(216,166,58,.55); border-color:transparent; }
+  input[type="checkbox"] { width:18px; height:18px; accent-color:var(--gold); cursor:pointer; }
   .field.changed .flabel { color:var(--gold-b); }
   .field.changed .flabel::after { content:" · modificato"; color:var(--gold); }
   .bar { position:fixed; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:16px;
@@ -710,6 +1115,60 @@ function renderField(field) {
   lab.textContent = field.label;
   wrap.appendChild(lab);
 
+  if (field.kind === "select") {
+    var sel = document.createElement("select");
+    sel.className = "pick";
+    (field.options || []).forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.value;
+      opt.textContent = o.label;
+      if (o.value === field.it) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", function () {
+      field.it = sel.value;
+      wrap.classList.toggle("changed", isChanged(field));
+      clearStatus();
+      refreshBar();
+    });
+    wrap.appendChild(sel);
+    return wrap;
+  }
+
+  if (field.kind === "check") {
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = field.it === "1";
+    box.setAttribute("aria-label", field.label);
+    box.addEventListener("change", function () {
+      field.it = box.checked ? "1" : "";
+      wrap.classList.toggle("changed", isChanged(field));
+      clearStatus();
+      refreshBar();
+    });
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  if (field.kind === "tags") {
+    var taT = document.createElement("textarea");
+    taT.rows = 1;
+    taT.value = field.it;
+    taT.placeholder = "Es. Linux, CIS, Automation";
+    taT.spellcheck = false;
+    taT.setAttribute("aria-label", field.label);
+    taT.addEventListener("input", function () {
+      field.it = taT.value;
+      wrap.classList.toggle("changed", isChanged(field));
+      clearStatus();
+      refreshBar();
+      grow(taT);
+    });
+    wrap.appendChild(taT);
+    requestAnimationFrame(function () { grow(taT); });
+    return wrap;
+  }
+
   var row = document.createElement("div");
   row.className = "row2";
 
@@ -809,6 +1268,7 @@ function applyFilter() {
 
 function renderTabs() {
   var nav = document.getElementById("tabs");
+  nav.textContent = "";
   state.data.pages.forEach(function (p) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -825,7 +1285,7 @@ function collectUpdates() {
   state.data.pages.forEach(function (pg) {
     pg.blocks.forEach(function (b) {
       b.fields.forEach(function (f) {
-        if (isChanged(f)) {
+        if (isChanged(f) && f.key.indexOf("new.") !== 0) {
           updates.push({ key: f.key, kind: f.kind || "text", it: f.it, en: f.en, label: f.label });
         }
       });
@@ -842,9 +1302,33 @@ function collectSettings() {
   return changed;
 }
 
+function collectNewProject() {
+  var out = {};
+  state.data.pages.forEach(function (pg) {
+    pg.blocks.forEach(function (b) {
+      b.fields.forEach(function (f) {
+        if (f.key.indexOf("new.") === 0) out[f.key] = { it: f.it || "", en: f.en || "" };
+      });
+    });
+  });
+  return out;
+}
+
+function reloadData(keepPage) {
+  return fetchData().then(function (d) {
+    state.data = d;
+    rememberBase();
+    renderTabs();
+    var exists = state.data.pages.some(function (p) { return p.id === keepPage; });
+    selectPage(exists ? keepPage : state.data.pages[0].id);
+    refreshBar();
+  });
+}
+
 function doSave() {
   var updates = collectUpdates();
   var settings = collectSettings();
+  var newproject = collectNewProject();
   var btn = document.getElementById("save");
   var st = document.getElementById("status");
   btn.disabled = true;
@@ -853,16 +1337,17 @@ function doSave() {
   fetch("/api/save", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ updates: updates, settings: settings })
+    body: JSON.stringify({ updates: updates, settings: settings, newproject: newproject })
   }).then(function (r) { return r.json(); }).then(function (res) {
     if (res.ok) {
-      rememberBase();
-      document.querySelectorAll(".field.changed").forEach(function (el) { el.classList.remove("changed"); });
-      refreshBar();
-      var msg = res.saved === 1 ? "Salvato: 1 testo aggiornato." : "Salvato: " + res.saved + " testi aggiornati.";
+      var bits = [];
+      if (res.saved) bits.push(res.saved === 1 ? "1 testo aggiornato" : res.saved + " testi aggiornati");
+      if (res.created) bits.push("nuovo progetto" + (res.num ? " " + res.num : "") + " aggiunto");
+      if (res.deleted) bits.push(res.deleted === 1 ? "1 scheda rimossa" : res.deleted + " schede rimosse");
       st.dataset.lock = "1";
       st.className = "status ok";
-      st.textContent = msg + " Ora apri il sito e premi F5 per vederli.";
+      st.textContent = "Salvato" + (bits.length ? ": " + bits.join(", ") : "") + ". Ora apri il sito e premi F5.";
+      reloadData(state.pageId);
     } else {
       refreshBar();
       st.dataset.lock = "1";
@@ -883,13 +1368,7 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("beforeunload", function (e) {
     if (changedCount() > 0) { e.preventDefault(); e.returnValue = ""; }
   });
-  fetchData().then(function (d) {
-    state.data = d;
-    rememberBase();
-    renderTabs();
-    selectPage(d.pages[0].id);
-    refreshBar();
-  }).catch(function (err) {
+  reloadData(null).catch(function (err) {
     document.getElementById("status").textContent = "Errore nel caricamento: " + err;
   });
 });

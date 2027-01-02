@@ -18,6 +18,8 @@ python3 modifica.py
 
 Si apre nel browser l'**editor dei testi**: schede per sezione, campi affiancati
 italiano / English e pulsante «Salva modifiche». Non serve toccare i file.
+Nella scheda **Progetti** c'è anche **«Aggiungi un nuovo progetto»**: compili i campi e
+l'editor crea la scheda P-xx, la barra dei filtri e le voci inglesi.
 Guida completa in `GUIDA-COMANDI.md` (Parte 1).
 
 ## Anteprima locale
@@ -50,7 +52,7 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
 | `assets/img/og-image.png` | Immagine di anteprima per i link condivisi (1200×630) |
 | `robots.txt` | Regole per i motori di ricerca (indica anche la sitemap) |
 | `sitemap.xml` | Elenco degli indirizzi del sito per i motori di ricerca |
-| `modifica.py` | Editor visuale dei testi: si avvia con `python3 modifica.py` e scrive nei file del sito |
+| `modifica.py` | Editor visuale dei testi: si avvia con `python3 modifica.py` e scrive nei file del sito; gestisce anche le schede progetto (nuove, tag, rimozione) |
 | `INIZIA-QUI.md` | Il progetto in un foglio solo: 4 fasi, dalla cartella di lavoro al sito online |
 | `COMANDI-TERMINALE.md` | Tutti i comandi da terminale (Linux Lite) per le 4 fasi |
 | `GUIDA-COMANDI.md` | Guida passo passo: editor visuale, pubblicazione con Git, metodo avanzato |
@@ -73,14 +75,15 @@ vedi **`GUIDA-COMANDI.md`** nella stessa cartella.
    - Si possono usare semplici tag come `<br>` (a capo) e `<strong>` (grassetto).
    - Si applica lo stesso schema per `s2` e `s3` (`home.slots.s2.body`, `home.slots.s3.body`).
    - Per aggiungere altre finestre: copia un blocco `<button class="card slot-card" data-slot="...">`.
-4. **Progetti** — in `projects.html` sostituisci le sei schede `P-01 … P-06` (titolo, descrizione,
-   stato, tag, anno) e le relative voci `projects.p1 … p6` in `i18n.js`.
-   Le schede in evidenza nella home riusano le voci `projects.p1 … p3`.
-   - Filtri: `data-filter="..."` sui pulsanti e `data-category="..."` sulle schede
+4. **Progetti** — si aggiungono dall'editor (scheda **Progetti** → riquadro
+   **«Aggiungi un nuovo progetto»**): compili area, stato, titolo, descrizione, tag e
+   categoria in italiano e inglese e premi Salva. L'editor crea la scheda `P-xx` in
+   `projects.html` e le voci `projects.pN.*` in `i18n.js` (con filtri e griglia se mancano).
+   - A mano: `data-category="..."` sulle schede e `data-filter="..."` sui pulsanti
      (valori usati: `difesa`, `offensiva`, `ricerca`, `tooling`; `all` mostra tutto).
    - Classi stato: `badge--done` (completato), `badge--progress` (in corso), `badge--proto` (prototipo).
-   - Quando hai inserito i progetti reali, elimina la nota "questa prima versione usa schede di esempio"
-     (`projects.note` in `projects.html` e in `i18n.js`).
+   - La Home mostra il riquadro «Work in progress» (`projects.wip.*`): quando ci sono
+     progetti veri si può sostituire con le schede in evidenza.
 5. **Formazione** — `training.html`, schede `T-01 … T-04`, passi del metodo e destinatari;
    testi EN nelle voci `training.*`.
 6. **Attività operative** — `operations.html`, quattro servizi, cinque fasi e regole di ingaggio;

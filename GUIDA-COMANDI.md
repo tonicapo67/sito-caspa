@@ -66,6 +66,29 @@ il sito viene aggiornato automaticamente (italiano e inglese insieme).
 La ricerca in alto («Cerca un testo da modificare…») filtra i campi della scheda aperta:
 utile per trovare al volo, per esempio, «email» o «P-03».
 
+### Aggiungere un progetto (scheda «Progetti»)
+
+1. Apri la scheda **Progetti** e scorri fino al riquadro
+   **«Aggiungi un nuovo progetto — sarà P-01»** (il numero lo calcola l'editor).
+2. Scegli l'**Area** (Difesa, Offensiva, Ricerca, Tooling): decide il filtro della scheda.
+   Scegli il **Colore dello stato**: In corso (giallo), Completato (verde), Prototipo (azzurro).
+3. Compila, in italiano **e** in inglese: **Stato** (per esempio «In corso» / «In progress»),
+   **Titolo**, **Descrizione**, **Tag** (separati da virgola, uguali nelle due lingue) e
+   **Categoria e anno** (per esempio «Difesa · 2027»). Tutti i campi sono obbligatori:
+   se ne manca uno, il messaggio rosso dice quale.
+4. Lascia spuntato **«Nascondi il riquadro Work in progress»** quando inserisci il primo
+   progetto vero: al salvataggio la nota sparisce e nascono la griglia e la barra dei filtri.
+5. Premi **«Salva modifiche»**. L'editor scrive la scheda in `projects.html`, aggiunge le
+   voci inglesi `projects.pN.*` in `assets/js/i18n.js` e ricarica l'elenco: compare il
+   riquadro **«Scheda progetto P-01»** con i suoi campi.
+6. Da lì puoi correggere titolo, descrizione, stato, tag e categoria quando vuoi.
+   Per togliere una scheda: spunta **«Rimuovi questa scheda»** e salva (se era l'ultima,
+   spariscono anche filtri e griglia).
+
+Dopo aver aggiunto un progetto, per farlo visitare a Google puoi andare in Search Console →
+**Controllo URL** → incollare `https://tonicapo67.github.io/sito-caspa/projects.html` →
+**Richiedi indicizzazione** (facoltativo: Google la rilegge anche da solo).
+
 ## 3. Qualche consiglio
 
 - **Le modifiche non si vedono?** Nel sito premi `Ctrl+F5` (ricarica senza memoria).
@@ -255,15 +278,37 @@ Se il sito si blocca dopo una modifica a `i18n.js`, quasi sempre manca una virgo
 
 ## D. Aggiungere o modificare un progetto a mano
 
-In `projects.html` ogni progetto è un blocco `<article class="card" data-category="…">`.
-Per aggiungerne uno, copia un blocco esistente (per esempio `P-06`), incollalo e cambia:
+Dal 2 gennaio 2027 i progetti si aggiungono dall'editor (vedi Parte 1, «Aggiungere un
+progetto»). Questa sezione spiega **cosa scrive l'editor**, utile per capire l'HTML.
 
-- `data-category`: `difesa`, `offensiva`, `ricerca` o `tooling` (i filtri li riconoscono da qui);
-- `data-i18n`: usa chiavi nuove, per esempio `projects.p7.title`, `projects.p7.desc`,
-  `projects.p7.status`, `projects.p7.cat`;
-- i tag in `<li class="tag">…</li>` sono liberi e non si traducono.
+In `projects.html` ogni progetto è un blocco `<article class="card" data-category="…">`:
 
-Poi aggiungi in `assets/js/i18n.js` le stesse chiavi `projects.p7.*` con i testi inglesi.
+```html
+<article class="card" data-category="ricerca" data-reveal>
+  <div class="card-top">
+    <span class="card-num">P-07</span>
+    <span class="badge badge--proto" data-i18n="projects.p7.status">Prototipo</span>
+  </div>
+  <h2 class="card-title" data-i18n="projects.p7.title">Titolo del progetto</h2>
+  <p class="card-text" data-i18n="projects.p7.desc">Descrizione.</p>
+  <ul class="tag-list">
+    <li class="tag">Linux</li><li class="tag">CIS</li>
+  </ul>
+  <p class="card-meta" data-i18n="projects.p7.cat">Ricerca · 2027</p>
+</article>
+```
+
+- `data-category`: `difesa`, `offensiva`, `ricerca` o `tooling` — è quello che leggono i filtri;
+- `data-i18n="projects.pN.*"` sono i «ganci» del bilinguismo: l'italiano sta nel testo visibile,
+  l'inglese in `assets/js/i18n.js` con la stessa identica chiave;
+- `badge--progress` = In corso (giallo), `badge--done` = Completato (verde),
+  `badge--proto` = Prototipo (azzurro);
+- i tag `<li class="tag">…</li>` sono liberi e non si traducono;
+- la barra dei filtri è `<div class="filters">` con pulsanti `data-filter="…"`; la griglia è
+  `<div class="grid-3">`. Se non restano schede, l'editor toglie entrambi.
+
+Poi in `assets/js/i18n.js` stanno le stesse chiavi con i testi inglesi, per esempio
+`"projects.p7.title": "Project title",`.
 
 ---
 
